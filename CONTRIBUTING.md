@@ -29,7 +29,9 @@ not count.
    prepares the list, the reasons, a backup and the commands, and hands them to the user to run. Deletion logic in the
    product's own code (such as expiring stale sessions) is not covered. There are only two standing exceptions: (1) the
    user typing `/pr-cleanup` themselves, which cleans up exactly what that skill lists (merged local branches and worktrees,
-   build and temporary output, changelogs and files that record version updates); (2) trimming memory under rule 6.
+   build and temporary output, changelogs and files that record version updates, and the colima containers this project
+   uses -- running ones stopped first -- with their images and volumes, followed by an fstrim to give the space back;
+   other projects' containers are left alone and the VM is never deleted); (2) trimming memory under rule 6.
 2. **Merging a PR needs the user's explicit consent to that one PR.** After opening a PR, report its link, the CI result and
    the gist of the change, ask whether to merge, then stop and wait. A PR is merged in one of two ways only: the user clicks
    merge on the web themselves; or, once the user has explicitly agreed in the conversation to merging that one PR (e.g.
